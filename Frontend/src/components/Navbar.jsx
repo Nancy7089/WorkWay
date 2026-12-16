@@ -23,14 +23,18 @@ function Navbar() {
         <li><NavLink to="/jobs">Jobs</NavLink></li>
         <li><NavLink to="/resume">Resume</NavLink></li>
         <li><NavLink to="/tracker">Tracker</NavLink></li>
+        {user && <li><NavLink to="/profile">Profile</NavLink></li>}
       </ul>
 
       <div className="nav-buttons">
         {user ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <span style={{ color: '#c9d1d9', fontSize: '0.9rem', fontWeight: '500' }}>
+            <Link
+              to="/profile"
+              style={{ color: 'var(--text-h)', fontSize: '0.9rem', fontWeight: '500', textDecoration: 'none' }}
+            >
               👤 {user.name || user.email}
-            </span>
+            </Link>
             <button onClick={handleLogout} className="btn btn-login" style={{ cursor: 'pointer' }}>
               Logout
             </button>
